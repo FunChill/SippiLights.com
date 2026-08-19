@@ -28,6 +28,13 @@ export const HOME_BASE_ZIP = '39211'
 // Customer-facing wording must never reveal *why* something's unavailable.
 export const SPECIAL_SCHEDULING_LEAD_DAYS = 14
 
+// Balance due date, confirmed by Walt (2026): moved off "at delivery" to give
+// a cushion for day-of collection risk. A reminder with a pay-now link goes
+// out automatically this many days before the event; if it's still unpaid,
+// the crew still collects it at delivery as a fallback — this constant does
+// not change that fallback, only when the first ask goes out.
+export const BALANCE_DUE_DAYS_BEFORE = 7
+
 /**
  * Deposit due now for a marquee order. 1 marquee = flat $20. 2+ marquees =
  * 25% of the marquee subtotal, rounded to the nearest dollar. Non-marquee

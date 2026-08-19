@@ -1,5 +1,12 @@
 import { supabaseAdmin } from './_lib/supabaseAdmin.js'
-import { sendInquiryNudgeEmail, sendReminderEmail, sendThankYouEmail } from './_lib/emails.js'
+import {
+  sendBalanceDueEmail,
+  sendInquiryNudgeEmail,
+  sendReminderEmail,
+  sendThankYouEmail,
+} from './_lib/emails.js'
+import { createBalanceCheckoutSession } from './_lib/balancePayment.js'
+import { BALANCE_DUE_DAYS_BEFORE } from '../src/config/pricing.js'
 
 interface ApiRequest {
   method?: string
@@ -139,5 +146,64 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
   }
 
-  return res.status(200).json({ remindersSent, thankYousSent, nudgesSent, errors })
+  // Balance-due reminders: confirmed, not already paid in full, never
+  // reminded, event within BALANCE_DUE_DAYS_BEFORE days (and not past). The
+  // gte/lte window — not an exact-day match — is what makes this safe to
+  // catch up on: a booking confirmed with 4 days left is already inside the
+  // window and gets its one reminder immediately, same as a missed cron day
+  // catches up on the next run. The sent-at stamp is what actually prevents
+  // duplicates, not the date match.
+  let balanceRemindersSent = 0
+  const { data: dueForBalance, error: balanceQueryError } = await supabaseAdmin
+    .from('bookings')
+    .select('*')
+    .eq('status', 'confirmed')
+    .eq('paid_in_full', false)
+    .is('balance_due_reminder_sent_at', null)
+    .gte('event_date', isoDateWithOffset(0))
+    .lte('event_date', isoDateWithOffset(BALANCE_DUE_DAYS_BEFORE))
+
+  if (balanceQueryError) errors.push(`balance reminder query: ${balanceQueryError.message}`)
+
+  for (const booking of dueForBalance ?? []) {
+    try {
+      const session = await createBalanceCheckoutSession({
+        id: booking.id,
+        subtotal: booking.subtotal,
+        amount_paid: booking.amount_paid,
+        word_built: booking.word_built,
+        event_date: booking.event_date,
+        customer_email: booking.customer_email,
+      })
+
+      if (session) {
+        await sendBalanceDueEmail(
+          {
+            customerName: booking.customer_name,
+            customerEmail: booking.customer_email,
+            eventDate: booking.event_date,
+            wordBuilt: booking.word_built,
+            subtotal: booking.subtotal,
+            depositDue: booking.deposit_due,
+            venueAddress: booking.venue_address,
+          },
+          session.url,
+          session.amount,
+        )
+      }
+      // Mark sent even when session is null (nothing left owed despite the
+      // flag) — otherwise a stale paid_in_full=false would loop on it daily.
+      await supabaseAdmin
+        .from('bookings')
+        .update({ balance_due_reminder_sent_at: new Date().toISOString() })
+        .eq('id', booking.id)
+      if (session) balanceRemindersSent++
+    } catch (err) {
+      errors.push(`balance reminder ${booking.id}: ${err instanceof Error ? err.message : 'failed'}`)
+    }
+  }
+
+  return res
+    .status(200)
+    .json({ remindersSent, thankYousSent, nudgesSent, balanceRemindersSent, errors })
 }

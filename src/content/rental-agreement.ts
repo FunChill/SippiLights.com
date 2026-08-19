@@ -1,6 +1,22 @@
 // DRAFT — Walt review + attorney review before production.
-// Cancellation terms confirmed by Walt 2026-07-12; everything else drafted
-// from the Phase 5 spec and existing site policy copy.
+// Cancellation terms confirmed by Walt 2026-07-12; delivery zone and payment
+// terms confirmed by Walt in-session (2-marquee minimum + $35 travel fee
+// beyond 25mi; balance due BALANCE_DUE_DAYS_BEFORE days before the event).
+// Photos & Media section is a first draft, not yet reviewed by Walt or an
+// attorney — flagged for that pass alongside the rest of this document.
+//
+// Numbers are interpolated from src/config/pricing.ts rather than hardcoded,
+// on purpose: this file went stale once already (said a 4-marquee minimum
+// after the real rule changed to 2), and a customer-facing legal document is
+// the worst place for that kind of drift.
+
+import {
+  BALANCE_DUE_DAYS_BEFORE,
+  FREE_DELIVERY_RADIUS_MI,
+  MAX_RADIUS_MI,
+  MIN_MARQUEES_OUTSIDE_25,
+  TRAVEL_FEE_BEYOND_25,
+} from '../config/pricing'
 
 export interface AgreementSection {
   title: string
@@ -21,7 +37,7 @@ export const RENTAL_AGREEMENT: AgreementSection[] = [
     title: 'Delivery, Setup & Pickup',
     body: [
       'Sippi Lights personally delivers, sets up, and picks up every rental. You never assemble, wire, or move anything.',
-      'Delivery is free within 25 miles of Jackson, MS (39211). Deliveries 26–50 miles out require a four-or-more marquee minimum. We do not deliver beyond 50 miles without prior arrangement.',
+      `Delivery is free within ${FREE_DELIVERY_RADIUS_MI} miles of Jackson, MS (39211). Deliveries ${FREE_DELIVERY_RADIUS_MI + 1}–${MAX_RADIUS_MI} miles out require a ${MIN_MARQUEES_OUTSIDE_25}-or-more marquee minimum and a flat $${TRAVEL_FEE_BEYOND_25} travel fee, collected with your balance. We do not deliver beyond ${MAX_RADIUS_MI} miles.`,
       'Someone 18 or older must be available at the venue to confirm placement at setup.',
     ],
   },
@@ -57,8 +73,15 @@ export const RENTAL_AGREEMENT: AgreementSection[] = [
   {
     title: 'Payment Terms',
     body: [
-      'A deposit is due at booking to reserve your date: $20 for a single-marquee order, or 25% of the marquee subtotal for orders of two or more marquees.',
-      'The remaining balance is due at delivery, before setup begins. Add-on items (LED uplighting, stage, arches) are priced and confirmed with you before your event and follow the same balance-at-delivery terms.',
+      'A deposit is due at booking to reserve your date: $20 for a single-marquee order, or 25% of the marquee subtotal for orders of two or more marquees. You may pay more than the minimum at booking, up to the full order total, if you\'d rather not have a balance later.',
+      `The remaining balance is due ${BALANCE_DUE_DAYS_BEFORE} days before your event — we'll send a reminder with a secure link to pay online. If it's still unpaid by then, it's collected at delivery, before setup begins. Add-on items (LED uplighting, stage, arches) are priced and confirmed with you before your event and follow the same terms.`,
+    ],
+  },
+  {
+    title: 'Photos & Media',
+    body: [
+      'Sippi Lights may photograph or record your marquee display and setup — not you or your guests as the subject — for our portfolio, website, and social media.',
+      'If you\'d rather your event not be used this way, just let us know in writing before your event and we\'ll leave it out.',
     ],
   },
 ]

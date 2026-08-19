@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { BALANCE_DUE_DAYS_BEFORE } from '../../src/config/pricing.js'
 
 // Fallback prevents Resend SDK from throwing at module load when the env var
 // isn't set yet — the actual send() call will return a 401 instead of crashing
@@ -10,6 +11,9 @@ const resend = new Resend(process.env.RESEND_API_KEY || 'not-configured')
 // address) — set EMAIL_FROM once the domain is verified.
 const FROM = process.env.EMAIL_FROM || 'Sippi Lights <onboarding@resend.dev>'
 const OWNER = process.env.OWNER_EMAIL || 'info@sippilights.com'
+// Walt wants owner alerts landing in his personal inbox too, so he's linked to
+// the company address rather than having to check it separately.
+const OWNER_CC = process.env.OWNER_CC_EMAIL || 'waltmaberry3@gmail.com'
 const REVIEW_URL = process.env.GOOGLE_REVIEW_URL || ''
 const PHONE = '(601) 813-2464'
 
@@ -44,7 +48,7 @@ function orderSummary(d: BookingEmailData): string {
     d.venueAddress ? `<li>Venue: ${d.venueAddress}</li>` : '',
     d.subtotal != null ? `<li>Order total: $${d.subtotal}</li>` : '',
     d.depositDue != null && d.subtotal != null
-      ? `<li>Deposit paid: $${d.depositDue} · Balance due at delivery: $${d.subtotal - d.depositDue}</li>`
+      ? `<li>Deposit: $${d.depositDue} · Balance: $${d.subtotal - d.depositDue} (due ${BALANCE_DUE_DAYS_BEFORE} days before your event)</li>`
       : '',
   ].filter(Boolean)
   return `<ul style="padding-left:18px">${rows.join('')}</ul>`
@@ -63,7 +67,7 @@ export async function sendConfirmationEmail(
       <p>Your date is officially locked in — we're excited to light this one up for you!</p>
       ${orderSummary(d)}
       <p>We'll deliver and set everything up before your event and pick it all up after. You don't lift a thing. We'll reach out before your date to confirm delivery timing.</p>
-      <p>Your rental agreement is attached for your records. The remaining balance is due at delivery.</p>
+      <p>Your rental agreement is attached for your records. The remaining balance is due ${BALANCE_DUE_DAYS_BEFORE} days before your event — we'll send a reminder with a pay-now link when it's time.</p>
       <p>Questions before then? Call or text anytime.</p>
     `),
     attachments: agreementPdf
@@ -86,7 +90,7 @@ export async function sendReminderEmail(d: BookingEmailData): Promise<void> {
         <li>If outdoors: we're watching the weather — under 20% rain and under 10 mph wind is a go</li>
       </ul>
       ${orderSummary(d)}
-      <p>Balance is due at delivery. See you soon — this is going to look amazing.</p>
+      <p>See you soon — this is going to look amazing.</p>
     `),
   })
 }
@@ -185,7 +189,42 @@ export async function sendOwnerInquiryNotification(summary: string): Promise<voi
   await resend.emails.send({
     from: FROM,
     to: OWNER,
+    cc: OWNER_CC,
     subject: 'New Sippi Lights inquiry',
     html: layout(`<p>New inquiry just landed:</p><pre style="background:#f5f5f2;padding:12px;border-radius:8px;font-size:12px">${summary}</pre><p><a href="https://sippilights.com/admin" style="color:#8a6d2f">Open the dashboard</a></p>`),
+  })
+}
+
+/** Automated reminder BALANCE_DUE_DAYS_BEFORE days before the event, with a pay-now link — never an auto-charge. */
+export async function sendBalanceDueEmail(
+  d: BookingEmailData,
+  payUrl: string,
+  amount: number,
+): Promise<void> {
+  await resend.emails.send({
+    from: FROM,
+    to: d.customerEmail,
+    subject: `Balance due for ${d.eventDate} — ${firstName(d.customerName)}`,
+    html: layout(`
+      <p>Hey ${firstName(d.customerName)},</p>
+      <p>Your event is coming up on <strong>${d.eventDate}</strong>, and the remaining balance of <strong>$${amount}</strong> is due now.</p>
+      <p><a href="${payUrl}" style="color:#8a6d2f"><strong>Pay your balance online</strong></a> — takes about a minute, and you're all set for delivery.</p>
+      <p>Prefer to pay when we arrive instead? That's fine too — just let us know and we'll collect it at delivery, before setup begins.</p>
+      <p>Questions before then? Call or text anytime.</p>
+    `),
+  })
+}
+
+/** Confirms a balance payment went through — the booking is now paid in full. */
+export async function sendBalancePaidEmail(d: BookingEmailData): Promise<void> {
+  await resend.emails.send({
+    from: FROM,
+    to: d.customerEmail,
+    subject: `You're all paid up for ${d.eventDate} ✓`,
+    html: layout(`
+      <p>Hey ${firstName(d.customerName)},</p>
+      <p>Got your balance — you're paid in full for <strong>${d.eventDate}</strong>. Nothing owed at delivery, nothing to remember on the day.</p>
+      <p>We'll see you soon — this is going to look amazing.</p>
+    `),
   })
 }

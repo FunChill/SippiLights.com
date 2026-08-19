@@ -1,7 +1,7 @@
 import Stripe from 'stripe'
 import { supabaseAdmin } from './_lib/supabaseAdmin.js'
 import { generateAgreementPdf } from './_lib/agreementPdf.js'
-import { sendConfirmationEmail } from './_lib/emails.js'
+import { sendBalancePaidEmail, sendConfirmationEmail } from './_lib/emails.js'
 
 // Raw body required for Stripe signature verification — disable the
 // platform's default JSON body parsing for this route.
@@ -116,15 +116,57 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session
     const bookingId = session.metadata?.booking_id
+    const isBalancePayment = session.metadata?.payment_type === 'balance'
 
-    if (bookingId) {
+    const paymentIntentId =
+      typeof session.payment_intent === 'string'
+        ? session.payment_intent
+        : (session.payment_intent?.id ?? null)
+
+    if (bookingId && isBalancePayment) {
+      // A balance payment never touches status — the booking is already
+      // confirmed. It only closes out what's owed. Kept on a separate
+      // payment-intent column from the deposit: a booking can have two
+      // independent Stripe payments, and admin-refund.ts refunds the deposit
+      // by its own intent, so overwriting it here would break that.
+      const { data: existing } = await supabaseAdmin
+        .from('bookings')
+        .select('subtotal, customer_name, customer_email, event_date')
+        .eq('id', bookingId)
+        .maybeSingle()
+
+      const { error } = await supabaseAdmin
+        .from('bookings')
+        .update({
+          paid_in_full: true,
+          balance_collected_at: new Date().toISOString(),
+          balance_payment_method: 'card',
+          balance_stripe_payment_intent_id: paymentIntentId,
+          ...(existing?.subtotal != null ? { amount_paid: existing.subtotal } : {}),
+        })
+        .eq('id', bookingId)
+        .eq('status', 'confirmed')
+
+      if (error) {
+        console.error('Failed to record balance payment from webhook:', bookingId, error.message)
+      } else if (existing) {
+        try {
+          await sendBalancePaidEmail({
+            customerName: existing.customer_name,
+            customerEmail: existing.customer_email,
+            eventDate: existing.event_date,
+            wordBuilt: null,
+            subtotal: null,
+            depositDue: null,
+            venueAddress: null,
+          })
+        } catch (err) {
+          console.error('Balance-paid confirmation email failed', bookingId, err)
+        }
+      }
+    } else if (bookingId) {
       // Capture the payment intent so refunds can be issued from the admin
       // dashboard without logging into Stripe.
-      const paymentIntentId =
-        typeof session.payment_intent === 'string'
-          ? session.payment_intent
-          : (session.payment_intent?.id ?? null)
-
       const { data: updated, error } = await supabaseAdmin
         .from('bookings')
         .update({
