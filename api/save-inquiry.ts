@@ -108,7 +108,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   // Emails are best-effort: the lead is already captured.
-  await Promise.allSettled([
+  const notifications = await Promise.allSettled([
     sendInquirySavedEmail({
       customerName,
       customerEmail,
@@ -134,5 +134,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     ),
   ])
 
-  return res.status(200).json({ ok: true })
+  notifications.forEach((result, index) => {
+    if (result.status === 'rejected') console.error(`Saved inquiry ${index === 0 ? 'customer' : 'owner'} email failed:`, booking.id, result.reason)
+  })
+  return res.status(200).json({ ok: true, owner_notified: notifications[1].status === 'fulfilled' })
 }

@@ -2,6 +2,7 @@ import Stripe from 'stripe'
 import { supabaseAdmin } from './_lib/supabaseAdmin.js'
 import { generateAgreementPdf } from './_lib/agreementPdf.js'
 import { sendBalancePaidEmail, sendConfirmationEmail } from './_lib/emails.js'
+import { notifyOwnerOfPaidBooking } from './_lib/ownerBookingNotification.js'
 
 // Raw body required for Stripe signature verification — disable the
 // platform's default JSON body parsing for this route.
@@ -118,6 +119,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const bookingId = session.metadata?.booking_id
     const isBalancePayment = session.metadata?.payment_type === 'balance'
 
+    if (session.payment_status !== 'paid') {
+      return res.status(200).json({ received: true, awaiting_payment: true })
+    }
+
     const paymentIntentId =
       typeof session.payment_intent === 'string'
         ? session.payment_intent
@@ -180,12 +185,20 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         .select('id')
 
       if (error) {
-        // Log and still 200 the webhook — Stripe retries on non-2xx, and a
-        // DB hiccup here shouldn't cause Stripe to keep hammering us.
         console.error('Failed to confirm booking from webhook:', bookingId, error.message)
-      } else if (updated && updated.length > 0) {
-        await fulfillBooking(bookingId)
+        return res.status(500).json({ error: 'Booking confirmation failed; retry required.' })
       }
+      try {
+        // Runs for first delivery AND webhook retries after confirmation.
+        // Timestamp + provider idempotency prevent duplicate owner alerts.
+        await notifyOwnerOfPaidBooking(bookingId)
+      } catch (err) {
+        console.error('Paid booking owner notification failed:', bookingId, err)
+        // Do not hold the customer's PDF/email hostage to an owner-alert issue.
+        if (updated && updated.length > 0) await fulfillBooking(bookingId)
+        return res.status(500).json({ error: 'Owner notification failed; retry required.' })
+      }
+      if (updated && updated.length > 0) await fulfillBooking(bookingId)
     }
   }
 

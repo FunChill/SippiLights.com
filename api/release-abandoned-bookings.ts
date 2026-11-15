@@ -17,7 +17,8 @@ const supabaseAdmin = createClient(
 const ABANDON_AFTER_MINUTES = 60
 
 /**
- * Runs on a Vercel Cron schedule (see vercel.json). Releases bookings stuck
+ * Manual authenticated fallback; the scheduled job runs in Supabase pg_cron
+ * (20250601120700 migration), NOT in vercel.json. Releases bookings stuck
  * in 'pending_deposit' past the payment window — the customer opened Stripe
  * Checkout but never completed it — so the inventory frees back up instead
  * of being held forever by an abandoned session.

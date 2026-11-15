@@ -7,6 +7,7 @@ import {
 } from './_lib/emails.js'
 import { createBalanceCheckoutSession } from './_lib/balancePayment.js'
 import { BALANCE_DUE_DAYS_BEFORE } from '../src/config/pricing.js'
+import { notifyOwnerOfPaidBooking } from './_lib/ownerBookingNotification.js'
 
 interface ApiRequest {
   method?: string
@@ -42,6 +43,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   let thankYousSent = 0
   let nudgesSent = 0
   const errors: string[] = []
+
+  // Recovery for owner-alert outages beyond Stripe's webhook retry window.
+  // Kept in the existing once-daily job; no Hobby-incompatible cron added.
+  const { data: unnotified, error: alertQueryError } = await supabaseAdmin.from('bookings')
+    .select('id').in('status', ['confirmed', 'completed']).eq('deposit_paid', true)
+    .is('owner_notification_email_sent_at', null)
+    .gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
+    .order('created_at', { ascending: true }).limit(20)
+  if (alertQueryError) errors.push(`owner alert query: ${alertQueryError.message}`)
+  for (const booking of unnotified ?? []) {
+    try { await notifyOwnerOfPaidBooking(booking.id) }
+    catch (err) { errors.push(`owner alert ${booking.id}: ${err instanceof Error ? err.message : 'failed'}`) }
+  }
 
   // Reminders: event within 3 days from today (but not past), not yet reminded.
   const { data: upcoming, error: upcomingError } = await supabaseAdmin

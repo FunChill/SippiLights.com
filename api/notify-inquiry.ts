@@ -54,5 +54,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   ])
 
   const failed = results.filter((r) => r.status === 'rejected').length
-  return res.status(200).json({ sent: results.length - failed, failed })
+  results.forEach((result, index) => {
+    if (result.status === 'rejected') console.error(`Inquiry ${index === 0 ? 'customer' : 'owner'} email failed:`, result.reason)
+  })
+  return res.status(failed ? 502 : 200).json({
+    sent: results.length - failed, failed,
+    owner_notified: results[1].status === 'fulfilled',
+  })
 }

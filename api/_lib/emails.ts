@@ -4,12 +4,29 @@ import { BALANCE_DUE_DAYS_BEFORE } from '../../src/config/pricing.js'
 // Fallback prevents Resend SDK from throwing at module load when the env var
 // isn't set yet — the actual send() call will return a 401 instead of crashing
 // the entire Vercel function at import time.
-const resend = new Resend(process.env.RESEND_API_KEY || 'not-configured')
+const resendClient = new Resend(process.env.RESEND_API_KEY || 'not-configured')
 
-// Until the sippilights.com domain is verified in Resend, the free tier only
-// delivers from onboarding@resend.dev (and only to the account owner's own
-// address) — set EMAIL_FROM once the domain is verified.
-const FROM = process.env.EMAIL_FROM || 'Sippi Lights <onboarding@resend.dev>'
+// Resend resolves API rejections as { error }, not rejected promises. Never
+// let callers mark an email sent when the provider rejected it.
+const resend = { emails: { async send(
+  message: Parameters<typeof resendClient.emails.send>[0],
+  options?: Parameters<typeof resendClient.emails.send>[1],
+) {
+  if (!process.env.RESEND_API_KEY || /PASTE|placeholder|not-configured/i.test(process.env.RESEND_API_KEY)) {
+    throw new Error('RESEND_API_KEY is missing or a placeholder')
+  }
+  if (!message.from || message.from.includes('@resend.dev')) {
+    throw new Error('EMAIL_FROM must use the verified sippilights.com sending domain')
+  }
+  const result = await resendClient.emails.send(message, options)
+  if (result.error) throw new Error(`Resend rejected email: ${result.error.name}: ${result.error.message}`)
+  if (!result.data?.id) throw new Error('Resend did not acknowledge the email with an ID')
+  return result
+} } }
+
+// sippilights.com is verified. Production must never fall back to Resend's
+// restricted onboarding sender.
+const FROM = process.env.EMAIL_FROM || 'Sippi Lights <info@sippilights.com>'
 const OWNER = process.env.OWNER_EMAIL || 'info@sippilights.com'
 // Walt wants owner alerts landing in his personal inbox too, so he's linked to
 // the company address rather than having to check it separately.
@@ -191,8 +208,32 @@ export async function sendOwnerInquiryNotification(summary: string): Promise<voi
     to: OWNER,
     cc: OWNER_CC,
     subject: 'New Sippi Lights inquiry',
-    html: layout(`<p>New inquiry just landed:</p><pre style="background:#f5f5f2;padding:12px;border-radius:8px;font-size:12px">${summary}</pre><p><a href="https://sippilights.com/admin" style="color:#8a6d2f">Open the dashboard</a></p>`),
+    html: layout(`<p>New inquiry just landed:</p><pre style="background:#f5f5f2;padding:12px;border-radius:8px;font-size:12px">${escapeEmailHtml(summary)}</pre><p><a href="https://sippilights.com/admin" style="color:#8a6d2f">Open the dashboard</a></p>`),
   })
+}
+
+function escapeEmailHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+}
+
+export async function sendOwnerBookingNotification(d: BookingEmailData & {
+  bookingId: string
+  customerPhone: string
+}): Promise<void> {
+  const items = (d.wordBuilt || 'Custom order').replace(/[\r\n]/g, ' ')
+  const name = d.customerName.replace(/[\r\n]/g, ' ')
+  const summary = [
+    `Booking: ${d.bookingId}`, `Event date: ${d.eventDate}`, `Items: ${items}`,
+    `Customer: ${d.customerName}`, `Phone: ${d.customerPhone}`, `Email: ${d.customerEmail}`,
+    `Venue: ${d.venueAddress || 'Not supplied'}`, `Order total: $${d.subtotal ?? 0}`,
+    `Required deposit: $${d.depositDue ?? 0}`, 'Payment received; booking confirmed.',
+  ].join('\n')
+  await resend.emails.send({
+    from: FROM, to: OWNER, cc: OWNER_CC,
+    subject: `NEW BOOKING — ${d.eventDate} — ${items} — ${name}`,
+    text: summary,
+    html: layout(`<p>A paid booking just landed:</p><pre>${escapeEmailHtml(summary)}</pre><p><a href="https://www.sippilights.com/admin">Open the dashboard</a></p>`),
+  }, { idempotencyKey: `owner-booking/${d.bookingId}` })
 }
 
 /** Automated reminder BALANCE_DUE_DAYS_BEFORE days before the event, with a pay-now link — never an auto-charge. */

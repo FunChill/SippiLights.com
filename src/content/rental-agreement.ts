@@ -16,7 +16,7 @@ import {
   MAX_RADIUS_MI,
   MIN_MARQUEES_OUTSIDE_25,
   TRAVEL_FEE_BEYOND_25,
-} from '../config/pricing'
+} from '../config/pricing.js'
 
 export interface AgreementSection {
   title: string
