@@ -27,3 +27,32 @@
 ## STATUS
 - Owner lukewarm on AisleVerdict (held as backup)
 - Next: owner picks finalists → re-verify availability → LuxSkill name-clash run → register (grab .com AND .app of the winner, plus the obvious misspelling if cheap)
+
+---
+
+# ROUND 2 — BRANDABLE SWEEP (Dec 8, 2026; ~290 names checked total)
+
+## Owner's existing portfolio finds
+- **cartara.io** — owned (exp 2027-03-03, auto-renew on). cartara.com is NOT owned: registered by a third party, and "Cartara" has active users in commerce (Cartara Inc., e-commerce plugins; cartara.net storefront; cartara.xyz reseller) → crowded, weakened candidate
+- **cartafy.com** — owned outright. Name itself is clean BUT one letter from "Cartify" (×3 shopping/e-commerce apps) and "Cartfy" (grocery app) → likelihood-of-confusion risk for LuxSkill to rule on
+- macrocanary.com — owned; clever but macro/fitness-coded; shelved for a future product
+
+## Verdict on the "cart-" namespace
+Exhausted and muddy (Cart.com, Carta, Cartify ×3, Cartfy, Cartara ×3, Cartera). The app is about truth/light/what's inside — LuxAurum territory — not the cart. Brandable hunt pivoted to ver-/lum-/lux-/aur- roots.
+
+## Round 2 available finds
+| Domain | Note |
+|---|---|
+| truveza.com | tru- brandable; reads slightly pharma |
+| veritara.app (+getveritara.com) | truth + -ara cadence; .com taken |
+| liteara.com | weak |
+| getcartara.com + trycartara.com | available if Cartara is pursued despite the crowd |
+| getluxara.com | luxara.com taken; Luxara = LuxAurum sibling |
+| getklarita.com | klarita.com taken |
+
+## THE THREE PATHS (owner decision)
+1. **Buy path** — pick the name that sings even though parked (Lumora, Veyra, Luxara, Trulume, Veritara…) and buy via aftermarket/broker, typical $1.5k–$10k. This is how consumer brands at Yuka's tier usually get named.
+2. **Owned path** — Cartafy.com (zero cost, LuxSkill must clear the Cartify adjacency) or Cartara-on-.io (zero cost, crowded name, no .com).
+3. **Keep hunting** — more rounds; hit rate is now ~1 in 30, diminishing returns.
+
+Reality check: for a mobile app the App Store listing is the front door; the domain is marketing + email. A get____.com + ____.app pairing is a perfectly credible launch posture, with the naked .com bought later from revenue.
