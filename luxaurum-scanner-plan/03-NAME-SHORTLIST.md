@@ -56,3 +56,20 @@ Exhausted and muddy (Cart.com, Carta, Cartify ×3, Cartfy, Cartara ×3, Cartera)
 3. **Keep hunting** — more rounds; hit rate is now ~1 in 30, diminishing returns.
 
 Reality check: for a mobile app the App Store listing is the front door; the domain is marketing + email. A get____.com + ____.app pairing is a perfectly credible launch posture, with the naked .com bought later from revenue.
+
+---
+
+# ROUND 3 — CARTARA RULING + THE KLARIDIA FIND (Dec 2026; ~400 names checked total)
+
+## Cartara: ELIMINATED by clash screen
+- Live consumer AI app "Cartara" already on Google Play (com.cartara.app, cartara.app — "AI Guides for Life's Moments", iOS pending) — same stores, same AI-app shelf. Fatal.
+- No registered USPTO "CARTARA", but common-law prior users in commerce: Cartara Inc. (e-comm software), cartara.net storefront, the Cartara app. Nearby marks CARTANA (filed 6/2026) and CARTRIA (reg. 1/2026).
+- Ruling extends to the whole cart- namespace, Cartafy included (Cartify ×3 + Cartfy adjacency). Keep cartara.io/cartafy.com as portfolio assets only.
+
+## ⭐ FRONT-RUNNER: KLARIDIA
+**klaridia.com + .app + .ai + .co ALL unregistered** at check time — while every sibling (claridia, klarida, clarida, klaria, veridia, lumidia…) is taken, proving the pattern's value. Clash screen: zero hits — no company, no app, no trademark anywhere. Nearest marks (Klarium, Klarrio, Klara, Klarna) are fintech/medical, different classes, distinct sound. Formal USPTO/TSDR check still required before filing.
+- Why it works: clarity IS the product promise ("Klaridia gives you clarity in the aisle"); K-spelling makes it ownable/searchable; -idia reads modern-consumer; no namespace baggage; works food + cosmetics + household.
+- ACTION (time-sensitive): register the full family (.com/.app/.ai/.co) immediately if owner approves — unregistered gems get sniped, and availability lookups don't reserve anything.
+
+## Round 3 other finds (available .com)
+glowgrocer.com, brightgrocer.com (fun, food-only — campaign/sub-brand tier) · lumidella.com, aurodella.com (perfume-y) · aurluna.com · auribright.com · veritaluma.com · lumidiana.com · truveza.com (round 2)
