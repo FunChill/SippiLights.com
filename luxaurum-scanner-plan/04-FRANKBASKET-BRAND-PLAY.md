@@ -62,6 +62,26 @@ The plain-spoken verdict tone (02-VERDICT-CARD-SPEC) IS Frank's voice. The worke
 - Family positioning built in: moms don't want another scoring app; they want someone trustworthy to ask.
 - Merch/mascot/sponsorship surface area that abstract brandables (Lumora, Veyra) can never grow.
 
+## PRECEDENT STUDY — WHO'S RUN THE PERSONA PLAY (Dec 2026 deep dive)
+
+**Character-led apps (the mechanism, proven):**
+- **Duolingo / Duo the owl** — the canonical case. Duolingo's own SEC filing: ~90% of growth organic, TikTok ~3M followers / 500M+ views in six months on near-zero spend. Key lesson: the mascot is a *delivery vehicle for retention mechanics* (streaks, nudges), not a comedy act. Frank must be wired to scan streaks, history, and the Frank Report the same way.
+- **Cleo (fintech AI chat)** — "Roast Mode" is the direct ancestor of our **Be-Frank Mode**: same financial facts, delivered as sass; users screenshot roasts to TikTok, making the feature the marketing (zero creator fees); reports put ARR at $150M+. Caution from its users: roast lines get repetitive/insensitive — Frank's lines must rotate and read the room (pregnancy/child contexts stay gentle).
+- **Carrot Weather** — personality as the *only* differentiator over commodity data (weather data ≈ ingredient data: same facts in every app). Critics' top pick for years on snark alone. Caution: its paywall-creep backlash validates our keep-the-free-tier-real strategy.
+
+**"Frank" as honesty branding (the name, proven):**
+- **Frank Body** (AUS skincare, coffee scrubs) — tagline literally "Let's be frank, your skin needs a little wake-up call," hashtag #letsbefrank, cheeky candid persona against beauty-industry jargon. Proof the name carries the voice. Different category (cosmetics *products*, not an app) — note for LuxSkill.
+- **Frank Energy** (NZ power) — agency-built as "a straight up power company that tells it how it is."
+- Cautionary namesake: Frank (fintech) — the Javice fraud scandal. Unrelated category; irrelevant legally, mildly ironic. Nobody owns "Frank + honesty" in consumer health/food apps.
+
+**The fictional grocer (the archetype, proven at $13B scale):**
+- **Trader Joe's** — a fictional "Joe" whose *judgment* is the product: customers don't compare brands, they trust Joe's curation. That is FrankBasket's exact job: selling trustworthy judgment in a confusing aisle. The archetype scales to cult loyalty with zero advertising.
+
+**Human names = trust in anxiety categories (the trend, documented):**
+- Post-2008 fintechs chose folksy first names (Dave, Albert, Marcus, Alan…) specifically because people route scary decisions through names that feel like a person. Health anxiety = money anxiety. One modern caution: a human-named AI must not pretend to be human — Frank is visibly a cartoon basket, and the app discloses AI plainly.
+
+**The gap:** Yuka = abstract word, Scout = ideology, EWG = institution, Bobby Approved = a real man (keyman risk, doesn't scale, can't be owned). No ingredient/label-scanning app has a fictional owned persona. The lane is empty.
+
 ## IMMEDIATE ACTIONS (owner)
 1. Register the estate TODAY (~$60): frankbasket.com/.app/.co/.ai/.net + frankaisle.com + franksverdict.com
 2. Socials: @frankbasket on TikTok/IG/X/YouTube
