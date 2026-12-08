@@ -82,8 +82,16 @@ The plain-spoken verdict tone (02-VERDICT-CARD-SPEC) IS Frank's voice. The worke
 
 **The gap:** Yuka = abstract word, Scout = ideology, EWG = institution, Bobby Approved = a real man (keyman risk, doesn't scale, can't be owned). No ingredient/label-scanning app has a fictional owned persona. The lane is empty.
 
-## IMMEDIATE ACTIONS (owner)
-1. Register the estate TODAY (~$60): frankbasket.com/.app/.co/.ai/.net + frankaisle.com + franksverdict.com
-2. Socials: @frankbasket on TikTok/IG/X/YouTube
-3. Formal USPTO/TSDR check + LuxSkill run on "FrankBasket"
-4. On clearance: Phase 1 build prompt gets the FrankBasket brand token revision (butcher-cream/grocer-green/basket-gold replaces the obsidian/aurum draft)
+## STATUS — LOCKED (Dec 2026)
+- ✅ **Name locked: FrankBasket** (owner decision)
+- ✅ **frankbasket.com + frankbasket.app PURCHASED** (owner, Dec 2026)
+- ✅ Phase 1 build prompt rewritten with the Frank brand system (butcher-cream/grocer-green/basket-gold, Fraunces+Inter, Frank's voice standard)
+- ✅ Mascot/logo concepts v1 on canvas: Option A (Classic), B (Picnic), C (Modern Flat) + lockups, app icon, brand sheet
+- Note: checkwithfrank.com is owned by a third party — no action; "Check with Frank" remains usable as tagline phrase; frankbasket.com/check covers the campaign-URL job
+
+## REMAINING ACTIONS (owner)
+1. Socials: @frankbasket on TikTok/IG/X/YouTube
+2. Formal USPTO/TSDR check + LuxSkill clash run on "FrankBasket"
+3. Pick the mascot: Option A / B / C (or A-body + C-stroke hybrid)
+4. Create the app's own repo + Apple Developer & Google Play accounts under LuxAurum Ventures
+5. Then: run PHASE-1-BUILD-PROMPT.md
