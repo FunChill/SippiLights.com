@@ -73,3 +73,18 @@ Reality check: for a mobile app the App Store listing is the front door; the dom
 
 ## Round 3 other finds (available .com)
 glowgrocer.com, brightgrocer.com (fun, food-only — campaign/sub-brand tier) · lumidella.com, aurodella.com (perfume-y) · aurluna.com · auribright.com · veritaluma.com · lumidiana.com · truveza.com (round 2)
+
+---
+
+# ROUND 4 — POST-KLARIDIA (~530 names checked total)
+
+## Klaridia: ELIMINATED — owner heard "chlamydia." Fatal for a health app; entire -idia/-ydia ending family banned from the hunt.
+## Goldie (from owner's justcallgoldie.com): blocked — goldie.app/askgoldie/heygoldie/getgoldie all taken; established "Goldie" salon-booking app in stores. goldiescan/goldieknows/goldiesays/goldiecart.com open but build on a contested persona.
+
+## Round 4 finds: lucernella.com, lanternella.com (pretty, perfume-y) · grocersavvy.com · siftavera.com
+
+## FULL AVAILABLE POOL (all rounds, .com unless noted)
+**Meaning tier:** AisleTruth (+.app; owner lukewarm) · FrankBasket · FrankAisle · BasketSage · CartDecoder (best as feature name) · GlowGrocer · BrightGrocer · GrocerSavvy · AisleVerdict (backup) · AisleSafe (not recommended)
+**Brandable tier:** Truveza · Lumidella · Aurodella · AurLuna · Lucernella · Lanternella · Veritaluma · Lumidiana · Auribright · LiteAra
+**Alt-TLD:** AurumScan (.app/.co/.ai) · LabelLens (.ai) · ShelfShot (.app — feature name)
+**Buy-path dream names (parked, need broker recon + clash screen):** Lumora · Luxara · Veyra · Trulume · Candora · Siftly · Klarity · Lucentia · Gleanly
