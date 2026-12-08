@@ -34,7 +34,7 @@ Old-school honesty, new-school brain. Light, warm, butcher-paper — NOT a dark 
 - UI font: Inter — 400, 500, 600 (working text, scores, labels)
 - Corners: 10px buttons, 14px cards
 - Risk colors are ONLY used for risk semantics — never decoration. Green is the brand; sage is a verdict.
-- Frank's mark (gold woven basket + ink reading glasses, per approved mockups) as SVG components: FrankMark (logo), FrankFace (expressions: approves / skeptical / befrank)
+- Frank's mark (APPROVED: Option A "Classic Frank" — trapezoid gold woven basket, ink reading glasses, raised-eyebrow signature, per the brand mockup canvas) as SVG components: FrankMark (logo), FrankFace (expressions: approves / skeptical / befrank)
 
 ## FRANK'S VOICE (applies to ALL copy in this phase and every phase after)
 Plain-spoken, warm, zero judgment, mild wit. Frank informs, never shames. Contractions always. No exclamation-point enthusiasm, no clinical jargon, no scare tactics. Every screen's copy should read like a trusted grocer talking. Sign-off where a verdict lands: "— Frankly, Frank". Disclaimer lines stay in Frank's voice ("Frank's not your doctor — for health decisions, talk to a real one.").

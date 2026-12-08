@@ -89,9 +89,10 @@ The plain-spoken verdict tone (02-VERDICT-CARD-SPEC) IS Frank's voice. The worke
 - ✅ Mascot/logo concepts v1 on canvas: Option A (Classic), B (Picnic), C (Modern Flat) + lockups, app icon, brand sheet
 - Note: checkwithfrank.com is owned by a third party — no action; "Check with Frank" remains usable as tagline phrase; frankbasket.com/check covers the campaign-URL job
 
+- ✅ **Mascot locked: Option A — Classic Frank** (trapezoid woven basket, raised eyebrow, label in hand; owner decision Dec 2026). Options B/C stay on the canvas as reference.
+
 ## REMAINING ACTIONS (owner)
 1. Socials: @frankbasket on TikTok/IG/X/YouTube
 2. Formal USPTO/TSDR check + LuxSkill clash run on "FrankBasket"
-3. Pick the mascot: Option A / B / C (or A-body + C-stroke hybrid)
-4. Create the app's own repo + Apple Developer & Google Play accounts under LuxAurum Ventures
-5. Then: run PHASE-1-BUILD-PROMPT.md
+3. Create the app's own repo + Apple Developer & Google Play accounts under LuxAurum Ventures
+4. Then: run PHASE-1-BUILD-PROMPT.md
