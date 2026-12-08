@@ -57,6 +57,6 @@ Contested ingredients (seed oils, aspartame, etc.) are presented as "flagged by 
 | Disclaimer | Every card, small print, non-removable |
 | Household mode | When multiple members active: per-member mini-chips on each product ("Mom 94 · Theo 88"); headline ranks by the active/primary member |
 
-## OPEN DECISIONS (owner to confirm)
-1. **Tone:** current draft = plain-spoken verdict up top, receipts below. Alternative: blunter "BUY THIS ONE" visual treatment. Awaiting owner preference.
-2. **Nutrition numbers** (sugar g, sodium mg) on the compare card itself, or one tap deeper? Current spec: one tap deeper, keeping the card about ingredient safety; Scout/Yuka already own generic nutrition scoring.
+## DECIDED (owner-confirmed, Dec 2026)
+1. **Tone: plain-spoken.** Verdict up top in plain language, receipts below. No gimmick "BUY THIS ONE" treatment.
+2. **Nutrition numbers stay one tap deeper.** The compare card is about ingredient safety and profile fit; sugar grams/sodium live on the product detail screen. Scout/Yuka already own generic nutrition scoring — we don't compete there.
