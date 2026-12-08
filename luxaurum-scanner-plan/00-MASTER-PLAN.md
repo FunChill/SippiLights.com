@@ -17,6 +17,18 @@ This was planned before RevealIt existed. RevealIt validated the market. Now we 
 - Ingredient safety score + detailed breakdown
 - Educational-only disclaimer positioning
 
+### Scout — the closest competitor (added Dec 2026)
+**Scout – Health Analysis** (Wise Concepts LLC, scouthealthapp.com, launched ~Dec 2025) is the fastest-moving player and the one to watch. It scores food/drink/supplements/personal care/home products 1–100 from ingredients, processing, and packaging; overlays lab results on a subset (~400 products); and has three camera modes — Barcode, Photo, **and Shelf scan**. It suggests a "cleaner pick from the same aisle" after a poor score, runs aggressive SEO comparison pages against Yuka/Tallow, and self-reports 4.8★ on iOS.
+
+**Scout's exploitable weaknesses:**
+1. **Universal scores** — no health profiles, no household; their "personalization" is a chatbot and recommendations, not the score itself
+2. **Opaque weighting** — users call scores "random" and "unjustified"; methodology published loosely, weights hidden
+3. **Baked-in ideology** — flags seed oils as harmful (Seed Oil Scout orbit); earns a niche, caps mainstream trust
+4. **Hard paywall** — mobile app scans *nothing* without Scout Pure Premium (~$20–30/yr, 3-day trial); reviewers are openly angry; free tier is web/Chrome-extension only
+5. Their shelf scan shows universal scores on products — it does **not** answer "which one should *I* buy"
+
+**What Scout proves:** shelf scanning is buildable and wanted (it's now table stakes, not a novelty), and lab-result overlays are a powerful trust signal worth adding to our long-term roadmap via public testing/recall data.
+
 ### Where RevealIt (and Yuka, Think Dirty, EWG Healthy Living) fall short
 1. **One-size-fits-all scores.** A product scores the same for a pregnant woman, a toddler's parent, and a bodybuilder. Useless nuance lost.
 2. **Opaque scoring.** "Score: 34/100" with no citation of *why* or *per whom*.
@@ -39,7 +51,7 @@ This was planned before RevealIt existed. RevealIt validated the market. Now we 
 8. **Compare Mode + Shelf Shot** — the in-store decision moment: a shopper holding 2–3 shelf options and wondering which is the healthy choice. Two tiers:
    - **Tier 1 — Compare Mode:** scan 2–3 items sequentially (barcode or label photo), get one ranked verdict card — "Option B is best *for your profile*" — with per-item flag summaries and better-swap links at the bottom. Reliable, ships in Phase 5.
    - **Tier 2 — Shelf Shot:** one group photo of the shelf options; AI identifies each product, falls back to "tap to confirm" when uncertain, then runs the same ranked verdict. The magic-feeling upgrade, Phase 6+ once single-label extraction is field-proven.
-   - Competitive gap: Yuka has no true compare; Think Dirty is sequential-manual; RevealIt has none; small apps (ShelfSmart, Lifesum) compare two products on *nutrition* only, not personalized ingredient safety. Nobody does personalized, cited, multi-product compare — and nobody does it from one photo.
+   - Competitive gap: Yuka has no true compare; Think Dirty is sequential-manual; RevealIt has none; small apps (ShelfSmart, Lifesum) compare two products on *nutrition* only. **Scout has a shelf-scan camera mode but shows universal scores** — it identifies what's on the shelf, it doesn't rank for *you*. The ranked, personalized, cited verdict ("which goes in the cart for your household") remains unclaimed. Full output spec with worked example: `02-VERDICT-CARD-SPEC.md`.
 
 ---
 
@@ -79,6 +91,8 @@ Camera
 
 ## 4. MONETIZATION
 
+**Strategic note (post-Scout):** Scout's scan-nothing-free paywall is its most-hated trait and strangles its top of funnel. Our genuinely useful free tier is a customer-acquisition weapon, not lost revenue — free users still monetize through affiliate swap links and become the referral engine.
+
 - **Free tier:** 5 scans/day, single profile, basic score + flags.
 - **Premium (~$6.99/mo or $49.99/yr):** unlimited scans, AI chat, household profiles, **Compare Mode / Shelf Shot**, alternatives engine, exposure insights, scan history export.
 - **Affiliate revenue:** better-swap links (works on free tier too — free users still monetize).
@@ -86,6 +100,7 @@ Camera
 
 ## 5. COMPLIANCE & POSITIONING (non-negotiable)
 
+- **No diet ideology.** Scout scores through a seed-oil-skeptic worldview; Yuka leans European-regulatory. We don't have a philosophy — we have sources. Every flag traces to a named public authority, weights are published, and contested topics (e.g. seed oils, aspartame) are presented as "flagged by X, disputed by Y" rather than as a verdict. This is the positioning line: **"We don't tell you what to believe. We show you what's in it, who flagged it, and what it means for your profile."**
 - Educational/informational tool only. **No medical claims, no diagnosis, no treatment language** — in-app disclaimer, App Store description, and onboarding.
 - Cite public data sources; never present AI text as medical advice. Pregnancy/child-related outputs get an extra "consult your provider" line.
 - Privacy: health-adjacent profile data stays in Supabase under RLS; publish a real privacy policy; App Store privacy nutrition labels done honestly; delete-account flow at launch (Apple requires it).
