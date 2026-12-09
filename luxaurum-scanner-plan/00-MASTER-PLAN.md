@@ -91,10 +91,11 @@ Camera
 
 ## 4. MONETIZATION
 
-**Strategic note (post-Scout):** Scout's scan-nothing-free paywall is its most-hated trait and strangles its top of funnel. Our genuinely useful free tier is a customer-acquisition weapon, not lost revenue — free users still monetize through affiliate swap links and become the referral engine.
+**Strategic note (post-Scout):** Scout's scan-nothing-free paywall is its most-hated trait and strangles its top of funnel. Our genuinely useful free tier is a customer-acquisition weapon, not lost revenue.
 
-- **Free tier:** 5 scans/day, single profile, basic score + flags.
-- **Premium (~$6.99/mo or $49.99/yr):** unlimited scans, AI chat, household profiles, **Compare Mode / Shelf Shot**, alternatives engine, exposure insights, scan history export.
+- **Free tier (revised post-review):** **~15 scans/month** (final cap = owner decision) with a never-cut-off-mid-comparison grace, single profile, full transparent scores. Rationale: 5/day = 150/month meant weekly shoppers never converted; a monthly cap keeps the generous anti-Scout first impression while regular shoppers naturally hit the upgrade moment.
+- **Premium ($6.99/mo or $49.99/yr list; $29.99 first-year intro offer at launch):** unlimited scans, Ask Frank chat, household profiles, Compare Mode, swaps, history export.
+- **Swaps are a retention feature first, not a revenue line.** v1 ships static curated swaps for top categories; affiliate links come post-launch once volume justifies them (grocery commissions are 1–4% — never budget on them), always with adjacent FTC disclosure and "affiliates never affect scores."
 - **Affiliate revenue:** better-swap links (works on free tier too — free users still monetize).
 - **Later:** white-label/API for wellness brands and clinics (LuxAurum B2B angle).
 
@@ -103,6 +104,11 @@ Camera
 - **No diet ideology.** Scout scores through a seed-oil-skeptic worldview; Yuka leans European-regulatory. We don't have a philosophy — we have sources. Every flag traces to a named public authority, weights are published, and contested topics (e.g. seed oils, aspartame) are presented as "flagged by X, disputed by Y" rather than as a verdict. This is the positioning line: **"We don't tell you what to believe. We show you what's in it, who flagged it, and what it means for your profile."**
 - Educational/informational tool only. **No medical claims, no diagnosis, no treatment language** — in-app disclaimer, App Store description, and onboarding.
 - Cite public data sources; never present AI text as medical advice. Pregnancy/child-related outputs get an extra "consult your provider" line.
+- **Allergen hard rule:** no reassuring score is ever issued for a profiled allergen from OCR or database data — "verify on the physical package" messaging is mandatory and unmissable; unclear labels return "Unverified," never a number.
+- **Consumer health data laws (WA MHMDA, NV, CA CPRA):** pregnancy, diabetic-friendly, and skin-condition preferences legally qualify as consumer health data in several states (Washington's MHMDA carries a private right of action). Ship a dedicated Consumer Health Data Privacy Policy, explicit opt-in consent before saving health-adjacent preferences, and NEVER pass profile attributes to analytics or ad SDKs (PostHog configured to exclude them).
+- **App Store framing:** onboarding presents as "shopping filters & preferences," not a health profile; no clinical/diagnostic phrasing (Apple guidelines 1.4.1 / 5.1.1).
+- **COPPA posture:** kid profiles are adult-managed labels only ("Toddler — 3"), no real names required, no child logins, minimal child PII.
+- **US-only at launch** — EU (GDPR, AI Act) deferred until revenue justifies it.
 - Privacy: health-adjacent profile data stays in Supabase under RLS; publish a real privacy policy; App Store privacy nutrition labels done honestly; delete-account flow at launch (Apple requires it).
 - Don't scrape EWG/Yuka databases (licensing). Use open/regulatory sources + our own curation.
 

@@ -36,16 +36,21 @@ Frank is the honest neighborhood grocer, mid-50s energy, apron and reading glass
 - Mark: a basket with reading glasses hooked on the rim. Instantly ownable, works at 60px app-icon size, mascot-ready for video.
 
 ## FEATURE NAMING ARCHITECTURE (maps to existing roadmap 1:1)
-| Roadmap feature | Branded name |
+**Revised post-external-review: three signature Frank names only — six puns crossed from clever into exhausting. Everything else is plain English.**
+
+| Roadmap feature | Name |
 |---|---|
-| Single scan | **Frank Check** ("give it the Frank Check") |
-| Compare Mode verdict card | **Frank's Verdict** |
-| Shelf Shot | Shelf Shot (keeps its name — "Frank reads the whole shelf") |
-| AI chat | **Ask Frank** |
-| Blunt-mode toggle (NEW, premium delight) | **"Be frank with me"** — flips explanations from gentle to brutally honest. Same facts, saltier delivery. Built for screenshots. |
-| Better-swap engine | **Frank's Swap** |
-| Weekly insights digest | **The Frank Report** |
-| Household profiles | "Frank knows the whole family" |
+| AI chat | **Ask Frank** (signature) |
+| Compare verdict card | **Frank's Verdict** (signature) |
+| Blunt-mode toggle (premium delight) | **"Be frank with me"** (signature) — same facts, saltier delivery. Built for screenshots. |
+| Single scan | Scan |
+| Better-swap engine | Swaps |
+| Weekly digest (post-launch) | Weekly Digest |
+| Household profiles | Household |
+
+**Voice ratio:** default register is **85% dry, grounded honesty / 15% wit**. The heavier sass lives ONLY inside the opt-in "Be frank with me" toggle. Clarity ages; sass doesn't.
+
+**App icon note (post-review):** the full woven basket risks turning to mud at 60px. At asset time, produce and test BOTH: (a) simplified geometric basket + glasses, (b) glasses + raised eyebrow alone on Grocer Green. The full illustrated Frank is for onboarding, empty states, and marketing either way.
 
 ## VOICE = THE SPEC WE ALREADY LOCKED
 The plain-spoken verdict tone (02-VERDICT-CARD-SPEC) IS Frank's voice. The worked peanut-butter example reads as Frank without changing a word. The persona costs zero rework — it names what we already built.
