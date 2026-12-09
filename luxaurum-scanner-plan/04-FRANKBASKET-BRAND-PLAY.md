@@ -91,6 +91,9 @@ The plain-spoken verdict tone (02-VERDICT-CARD-SPEC) IS Frank's voice. The worke
 
 - ✅ **Mascot locked: Option A — Classic Frank** (trapezoid woven basket, raised eyebrow, label in hand; owner decision Dec 2026). Options B/C stay on the canvas as reference.
 
+## LOCAL WORKSPACE CONVENTION (owner's machine)
+All FrankBasket files that land on the owner's computer live in **`C:\LuxAurum Ventures\FrankBasket`** — downloaded zips/briefs, exported mockups, and (when created) the app repo's local clone. Cloud sessions keep working in their own environment and deliver via this git branch and file sends; the owner saves those into that folder.
+
 ## REMAINING ACTIONS (owner)
 1. Socials: @frankbasket on TikTok/IG/X/YouTube
 2. Formal USPTO/TSDR check + LuxSkill clash run on "FrankBasket"

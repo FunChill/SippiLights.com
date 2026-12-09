@@ -3,6 +3,7 @@ PHASE 1 — Expo Scaffold + FrankBasket Brand System + Onboarding + Tab Shell
 # FRANKBASKET — BUILD PROMPT
 ## Task: Phase 1 — Project Scaffold, Frank Brand System, Onboarding Flow, 4-Tab Shell
 ## Branch: main (new repo — NOT SippiLights.com)
+## Owner's local clone path: C:\LuxAurum Ventures\FrankBasket
 
 ---
 
